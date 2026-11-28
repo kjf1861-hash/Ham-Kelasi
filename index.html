@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>هم‌کلاسی | دستیار دیجیتال مدیریت کلاس</title>
+    
+    <!-- مانیفست PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#FFFFFF">
+    
+    <!-- آیکون‌ها -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="./assets/images/icons/apple-touch-icon.png">
+    
+    <!-- استایل اصلی -->
+    <link rel="stylesheet" href="./styles.css">
+    <!-- استایل‌های مشترک (کامپوننت‌ها) -->
+    <link rel="stylesheet" href="./shared/shared.css">
+</head>
+<body>
+
+    <!-- هدر اصلی اپلیکیشن -->
+    <header id="main-header">
+        <div class="header-right">
+            <button id="menu-toggle" aria-label="منو">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <h1 id="app-title">هم‌کلاسی</h1>
+        </div>
+        <div class="header-left" id="header-actions">
+            <!-- دکمه‌های اکشن (مثلاً پروفایل) بعداً اینجا قرار می‌گیرند -->
+        </div>
+    </header>
+
+    <!-- کانتینر اصلی برای بارگذاری ماژول‌ها -->
+    <main id="app-container">
+        <!-- محتوای ماژول‌ها توسط جاوااسکریپت در اینجا لود می‌شود -->
+        <div id="loading-state" class="initial-state">
+            <h2 style="color: var(--color-indigo);">به هم‌کلاسی خوش آمدید</h2>
+            <p>در حال آماده‌سازی سیستم...</p>
+        </div>
+    </main>
+
+    <!-- اسکریپت اصلی (هسته) -->
+    <script src="./core/app.js"></script>
+</body>
+</html>

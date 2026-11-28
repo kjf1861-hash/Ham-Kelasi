@@ -1,0 +1,115 @@
+/* --- تعریف فونت وزیرمتن --- */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./assets/fonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./assets/fonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./assets/fonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- متغیرهای رنگی مجاز (۹ رنگ) --- */
+:root {
+  --color-red: #E53935;
+  --color-orange: #F57C00;
+  --color-yellow: #FDD835;
+  --color-green: #43A047;
+  --color-blue: #039BE5;
+  --color-indigo: #3949AB;
+  --color-violet: #8E24AA;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  
+  /* رنگ‌های کمکی (متن‌های فرعی و حاشیه‌ها) */
+  --color-text-muted: #666666;
+  --color-border: #E0E0E0;
+}
+
+/* --- تنظیمات پایه (Reset) --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  direction: rtl;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* --- استایل هدر --- */
+#main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+#menu-toggle {
+  cursor: pointer;
+  color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#app-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-indigo);
+}
+
+/* --- کانتینر اصلی --- */
+#app-container {
+  padding: 1.5rem;
+  min-height: calc(100vh - 70px);
+}
+
+.initial-state {
+  text-align: center;
+  margin-top: 3rem;
+  color: var(--color-text-muted);
+}

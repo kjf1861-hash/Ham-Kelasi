@@ -8,18 +8,28 @@ document.addEventListener('DOMContentLoaded', async () => {
         // ۲. لود کردن اسکریپت دیتابیس
         await loadScript('./core/db.js');
         
-        // ۳. دریافت اطلاعات نسخه
+        // ۳. لود کردن اسکریپت به‌روزرسانی
+        await loadScript('./core/updater.js');
+        
+        // ۴. دریافت اطلاعات نسخه
         if (typeof fetchVersionInfo === 'function') {
             await fetchVersionInfo();
         }
         
-        // ۴. راه‌اندازی اولیه دیتابیس
+        // ۵. راه‌اندازی اولیه دیتابیس
         if (typeof initDB === 'function') {
             await initDB();
         }
         
-        // ۵. سپس برنامه را راه‌اندازی می‌کنیم
+        // ۶. راه‌اندازی برنامه
         initApp();
+
+        // ۷. بررسی اولیه به‌روزرسانی (بعد از ۳ ثانیه از باز شدن اپ)
+        setTimeout(() => {
+            if (typeof checkForUpdates === 'function') {
+                checkForUpdates();
+            }
+        }, 3000);
 
     } catch (error) {
         console.error('خطا در راه‌اندازی هسته برنامه:', error);
@@ -37,12 +47,11 @@ function loadScript(src) {
 }
 
 function initApp() {
-    // ثبت سرویس‌ورکر برای قابلیت آفلاین
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js')
                 .then(registration => {
-                    console.log('[هم‌کلاسی] سرویس‌ورکر با موفقیت ثبت شد. محدوده:', registration.scope);
+                    console.log('[هم‌کلاسی] سرویس‌ورکر با موفقیت ثبت شد.');
                 })
                 .catch(error => {
                     console.error('[هم‌کلاسی] خطا در ثبت سرویس‌ورکر:', error);

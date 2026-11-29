@@ -26,7 +26,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
-// تابع کمکی برای لود پویای اسکریپت‌ها
 function loadScript(src) {
     return new Promise((resolve, reject) => {
         const script = document.createElement('script');
@@ -38,9 +37,16 @@ function loadScript(src) {
 }
 
 function initApp() {
+    // ثبت سرویس‌ورکر برای قابلیت آفلاین
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            // ثبت سرویس ورکر (در گام بعدی)
+            navigator.serviceWorker.register('./sw.js')
+                .then(registration => {
+                    console.log('[هم‌کلاسی] سرویس‌ورکر با موفقیت ثبت شد. محدوده:', registration.scope);
+                })
+                .catch(error => {
+                    console.error('[هم‌کلاسی] خطا در ثبت سرویس‌ورکر:', error);
+                });
         });
     }
 
@@ -58,17 +64,13 @@ function initApp() {
             loadingState.innerHTML = `
                 <h2 style="color: var(--color-indigo);">سیستم آماده است</h2>
                 <p>نسخه فعلی برنامه: ${ver}</p>
-                <p>دیتابیس محلی (IndexedDB) متصل شد.</p>
+                <p>دیتابیس محلی و حالت آفلاین فعال است.</p>
                 <p>اولین ماژول را ایجاد کنید تا اینجا نمایش داده شود.</p>
             `;
         }
     }, 1000);
 }
 
-/**
- * تابع مرکزی برای بارگذاری ماژول‌ها
- * @param {string} moduleName - نام پوشه ماژول
- */
 async function loadModule(moduleName) {
     const container = document.getElementById('app-container');
     if (!container) return;

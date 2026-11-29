@@ -35,7 +35,6 @@
   --color-white: #FFFFFF;
   --color-black: #000000;
   
-  /* رنگ‌های کمکی (متن‌های فرعی و حاشیه‌ها) */
   --color-text-muted: #666666;
   --color-border: #E0E0E0;
 }
@@ -112,4 +111,43 @@ button, input, select, textarea {
   text-align: center;
   margin-top: 3rem;
   color: var(--color-text-muted);
+}
+
+/* --- استایل بنر به‌روزرسانی (Updater) --- */
+.update-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background-color: var(--color-indigo);
+  color: var(--color-white);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.update-banner.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.update-banner button {
+  background-color: var(--color-white);
+  color: var(--color-indigo);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.update-banner button:hover {
+  background-color: #F0F0F0;
 }

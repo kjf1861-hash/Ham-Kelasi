@@ -3,7 +3,7 @@
 // نام کش بر اساس نسخه برنامه
 const CACHE_NAME = 'hamkelasi-cache-v1.0.0';
 
-// لیست فایل‌هایی که باید در اولین بارگذاری ذخیره شوند (App Shell)
+// لیست فایل‌های حیاتی که باید در اولین بارگذاری ذخیره شوند
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -13,6 +13,8 @@ const ASSETS_TO_CACHE = [
     './core/app.js',
     './core/db.js',
     './core/version.js',
+    './core/updater.js',      // <-- اضافه شد
+    './core/shared.js',       // <-- اضافه شد
     './assets/fonts/Vazirmatn-Regular.woff2',
     './assets/fonts/Vazirmatn-Medium.woff2',
     './assets/fonts/Vazirmatn-Bold.woff2',
@@ -21,11 +23,9 @@ const ASSETS_TO_CACHE = [
     './assets/images/icons/icon-512.png'
 ];
 
-// ۱. رویداد نصب (Install): ذخیره فایل‌ها در حافظه کش
+// ۱. رویداد نصب (Install)
 self.addEventListener('install', (event) => {
-    // مرورگر را مجبور می‌کنیم بلافاصله نسخه جدید را فعال کند
     self.skipWaiting();
-    
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => {
             console.log('[Service Worker] در حال ذخیره فایل‌های پایه...');
@@ -34,7 +34,7 @@ self.addEventListener('install', (event) => {
     );
 });
 
-// ۲. رویداد فعال‌سازی (Activate): پاک کردن کش‌های قدیمی
+// ۲. رویداد فعال‌سازی (Activate)
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((cacheNames) => {
@@ -46,35 +46,43 @@ self.addEventListener('activate', (event) => {
                     }
                 })
             );
-        }).then(() => self.clients.claim()) // کنترل فوری تمام تب‌های باز شده
+        }).then(() => self.clients.claim())
     );
 });
 
-// ۳. رویداد دریافت (Fetch): مدیریت درخواست‌ها
+// ۳. رویداد دریافت (Fetch)
 self.addEventListener('fetch', (event) => {
-    // استثنا: فایل version.json هرگز کش نشود تا همیشه نسخه جدید خوانده شود
+    // استثنا: version.json هرگز کش نشود
     if (event.request.url.includes('version.json')) {
         event.respondWith(
-            fetch(event.request).catch(() => {
-                // اگر آفلاین بودیم، حداقل نسخه کش شده را برگردان
-                return caches.match(event.request);
-            })
+            fetch(event.request).catch(() => caches.match(event.request))
         );
         return;
     }
 
-    // استراتژی اول کش، سپس شبکه (Cache-First) برای سایر فایل‌ها
     event.respondWith(
         caches.match(event.request).then((cachedResponse) => {
+            // اگر در کش بود، فوراً برگردان
             if (cachedResponse) {
-                return cachedResponse; // اگر در کش بود، سریع برگردان
+                return cachedResponse;
             }
             
-            // اگر در کش نبود، از شبکه بگیر
+            // اگر در کش نبود، از شبکه بگیر و سپس در کش ذخیره کن
             return fetch(event.request).then((networkResponse) => {
+                // فقط پاسخ‌های معتبر را کش کن
+                if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+                    return networkResponse;
+                }
+                
+                // کلون از پاسخ بگیر (چون یک بار مصرف می‌شود)
+                const responseToCache = networkResponse.clone();
+                caches.open(CACHE_NAME).then((cache) => {
+                    cache.put(event.request, responseToCache);
+                });
+                
                 return networkResponse;
             }).catch(() => {
-                // اگر آفلاین بود و فایل در کش نبود، برای صفحات HTML، صفحه اصلی را نشان بده
+                // اگر آفلاین بود و فایل در کش نبود، برای صفحات، صفحه اصلی را نشان بده
                 if (event.request.mode === 'navigate') {
                     return caches.match('./index.html');
                 }

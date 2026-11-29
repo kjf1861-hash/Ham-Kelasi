@@ -1,4 +1,12 @@
-/* --- تعریف فونت وزیرمتن --- */
+/* ====================================================================
+   سیستم طراحی (Design System) هم‌کلاسی - فایل اصلی استایل
+   ====================================================================
+   توجه: برای حفظ یکپارچگی بصری، در توسعه‌های آینده فقط از متغیرهای 
+   تعریف شده در بخش :root استفاده کنید. از هاردکد کردن رنگ یا فونت 
+   خودداری نمایید.
+==================================================================== */
+
+/* --- تعریف فونت وزیرمتن (۳ وزن مجاز) --- */
 @font-face {
   font-family: 'Vazirmatn';
   src: url('./assets/fonts/Vazirmatn-Regular.woff2') format('woff2');
@@ -23,20 +31,31 @@
   font-display: swap;
 }
 
-/* --- متغیرهای رنگی مجاز (۹ رنگ) --- */
+/* --- متغیرهای سراسری (رنگ‌ها و فونت‌ها) --- */
 :root {
-  --color-red: #E53935;
-  --color-orange: #F57C00;
-  --color-yellow: #FDD835;
-  --color-green: #43A047;
-  --color-blue: #039BE5;
-  --color-indigo: #3949AB;
-  --color-violet: #8E24AA;
-  --color-white: #FFFFFF;
-  --color-black: #000000;
-  
-  --color-text-muted: #666666;
-  --color-border: #E0E0E0;
+  /* ----- تنظیمات فونت ----- */
+  --font-main: 'Vazirmatn', sans-serif; /* فونت پایه کل برنامه */
+  --weight-regular: 400;                /* استفاده: متن‌های عادی و توضیحات */
+  --weight-medium: 500;                 /* استفاده: دکمه‌ها، منوها و زیرعنوان‌ها */
+  --weight-bold: 700;                   /* استفاده: تیترها و عناوین اصلی */
+
+  /* ----- پالت رنگی مجاز (۹ رنگ) ----- */
+  /* ۷ رنگ اصلی استخراج شده از لوگو: */
+  --color-red: #E53935;      /* استفاده: خطاها، هشدارهای خطرناک، دکمه حذف */
+  --color-orange: #F57C00;   /* استفاده: اعلان‌های هشداری، وضعیت در انتظار */
+  --color-yellow: #FDD835;   /* استفاده: هایلایت‌ها، ستاره‌ها، برچسب‌های خاص */
+  --color-green: #43A047;    /* استفاده: موفقیت، تایید، دکمه‌های ذخیره */
+  --color-blue: #039BE5;     /* استفاده: لینک‌ها، اطلاعات عمومی */
+  --color-indigo: #3949AB;   /* استفاده: رنگ اصلی برند، هدر، دکمه‌های اصلی */
+  --color-violet: #8E24AA;   /* استفاده: عناصر ثانویه، تنوع بصری در نمودارها */
+
+  /* ۲ رنگ پایه: */
+  --color-white: #FFFFFF;    /* استفاده: پس‌زمینه اصلی کارت‌ها و صفحات */
+  --color-black: #000000;    /* استفاده: متن‌های اصلی */
+
+  /* ----- رنگ‌های کمکی (خارج از ۹ رنگ اصلی، برای خوانایی) ----- */
+  --color-text-muted: #666666; /* استفاده: متن‌های فرعی و کم‌اهمیت‌تر */
+  --color-border: #E0E0E0;     /* استفاده: حاشیه‌ها، خطوط جداکننده */
 }
 
 /* --- تنظیمات پایه (Reset) --- */
@@ -47,7 +66,8 @@
 }
 
 body {
-  font-family: 'Vazirmatn', sans-serif;
+  font-family: var(--font-main);
+  font-weight: var(--weight-regular);
   background-color: var(--color-white);
   color: var(--color-black);
   direction: rtl;
@@ -97,7 +117,7 @@ button, input, select, textarea {
 
 #app-title {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   color: var(--color-indigo);
 }
 
@@ -143,7 +163,7 @@ button, input, select, textarea {
   color: var(--color-indigo);
   padding: 0.5rem 1rem;
   border-radius: 8px;
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   cursor: pointer;
   transition: background-color 0.2s;
 }

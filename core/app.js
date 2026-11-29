@@ -1,16 +1,29 @@
 // core/app.js
 
 document.addEventListener('DOMContentLoaded', async () => {
-    // ۱. ابتدا اسکریپت نسخه را لود می‌کنیم
-    await loadScript('./core/version.js');
-    
-    // ۲. اطلاعات نسخه را دریافت می‌کنیم
-    if (typeof fetchVersionInfo === 'function') {
-        await fetchVersionInfo();
+    try {
+        // ۱. لود کردن اسکریپت نسخه
+        await loadScript('./core/version.js');
+        
+        // ۲. لود کردن اسکریپت دیتابیس
+        await loadScript('./core/db.js');
+        
+        // ۳. دریافت اطلاعات نسخه
+        if (typeof fetchVersionInfo === 'function') {
+            await fetchVersionInfo();
+        }
+        
+        // ۴. راه‌اندازی اولیه دیتابیس
+        if (typeof initDB === 'function') {
+            await initDB();
+        }
+        
+        // ۵. سپس برنامه را راه‌اندازی می‌کنیم
+        initApp();
+
+    } catch (error) {
+        console.error('خطا در راه‌اندازی هسته برنامه:', error);
     }
-    
-    // ۳. سپس برنامه را راه‌اندازی می‌کنیم
-    initApp();
 });
 
 // تابع کمکی برای لود پویای اسکریپت‌ها
@@ -19,22 +32,18 @@ function loadScript(src) {
         const script = document.createElement('script');
         script.src = src;
         script.onload = resolve;
-        script.onerror = reject;
+        script.onerror = () => reject(new Error(`خطا در لود: ${src}`));
         document.body.appendChild(script);
     });
 }
 
 function initApp() {
-    // ثبت سرویس ورکر برای قابلیت آفلاین (در آینده sw.js را می‌سازیم)
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            // navigator.serviceWorker.register('./sw.js')
-            //     .then(reg => console.log('Service Worker registered'))
-            //     .catch(err => console.log('Service Worker registration failed', err));
+            // ثبت سرویس ورکر (در گام بعدی)
         });
     }
 
-    // تنظیم دکمه منو
     const menuToggle = document.getElementById('menu-toggle');
     if (menuToggle) {
         menuToggle.addEventListener('click', () => {
@@ -42,15 +51,14 @@ function initApp() {
         });
     }
 
-    // نمایش پیام اولیه
     setTimeout(() => {
         const loadingState = document.getElementById('loading-state');
         if(loadingState) {
-            // نمایش نسخه در صفحه برای تست
             const ver = window.AppVersion ? window.AppVersion.current : "نامشخص";
             loadingState.innerHTML = `
                 <h2 style="color: var(--color-indigo);">سیستم آماده است</h2>
                 <p>نسخه فعلی برنامه: ${ver}</p>
+                <p>دیتابیس محلی (IndexedDB) متصل شد.</p>
                 <p>اولین ماژول را ایجاد کنید تا اینجا نمایش داده شود.</p>
             `;
         }

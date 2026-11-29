@@ -1,8 +1,28 @@
 // core/app.js
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    // ۱. ابتدا اسکریپت نسخه را لود می‌کنیم
+    await loadScript('./core/version.js');
+    
+    // ۲. اطلاعات نسخه را دریافت می‌کنیم
+    if (typeof fetchVersionInfo === 'function') {
+        await fetchVersionInfo();
+    }
+    
+    // ۳. سپس برنامه را راه‌اندازی می‌کنیم
     initApp();
 });
+
+// تابع کمکی برای لود پویای اسکریپت‌ها
+function loadScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.body.appendChild(script);
+    });
+}
 
 function initApp() {
     // ثبت سرویس ورکر برای قابلیت آفلاین (در آینده sw.js را می‌سازیم)
@@ -18,17 +38,19 @@ function initApp() {
     const menuToggle = document.getElementById('menu-toggle');
     if (menuToggle) {
         menuToggle.addEventListener('click', () => {
-            // در آینده منوی کشویی (Sidebar) را اینجا باز می‌کنیم
             console.log('Menu clicked. Sidebar will open here.');
         });
     }
 
-    // نمایش پیام اولیه (چون هنوز ماژولی نساخته‌ایم)
+    // نمایش پیام اولیه
     setTimeout(() => {
         const loadingState = document.getElementById('loading-state');
         if(loadingState) {
+            // نمایش نسخه در صفحه برای تست
+            const ver = window.AppVersion ? window.AppVersion.current : "نامشخص";
             loadingState.innerHTML = `
                 <h2 style="color: var(--color-indigo);">سیستم آماده است</h2>
+                <p>نسخه فعلی برنامه: ${ver}</p>
                 <p>اولین ماژول را ایجاد کنید تا اینجا نمایش داده شود.</p>
             `;
         }
@@ -37,21 +59,19 @@ function initApp() {
 
 /**
  * تابع مرکزی برای بارگذاری ماژول‌ها
- * @param {string} moduleName - نام پوشه ماژول (مثلاً 'class' یا 'student')
+ * @param {string} moduleName - نام پوشه ماژول
  */
 async function loadModule(moduleName) {
     const container = document.getElementById('app-container');
     if (!container) return;
 
     try {
-        // ۱. لود کردن فایل HTML ماژول
         const response = await fetch(`./modules/${moduleName}/${moduleName}.html`);
         if (!response.ok) throw new Error('ماژول یافت نشد');
         
         const htmlContent = await response.text();
         container.innerHTML = htmlContent;
 
-        // ۲. لود کردن فایل CSS اختصاصی ماژول (اگر قبلاً لود نشده باشد)
         const cssId = `css-${moduleName}`;
         if (!document.getElementById(cssId)) {
             const link = document.createElement('link');
@@ -61,10 +81,9 @@ async function loadModule(moduleName) {
             document.head.appendChild(link);
         }
 
-        // ۳. لود کردن فایل JS اختصاصی ماژول
         const jsId = `js-${moduleName}`;
         const oldScript = document.getElementById(jsId);
-        if (oldScript) oldScript.remove(); // حذف اسکریپت قبلی برای جلوگیری از تداخل
+        if (oldScript) oldScript.remove();
 
         const script = document.createElement('script');
         script.id = jsId;
@@ -81,5 +100,4 @@ async function loadModule(moduleName) {
     }
 }
 
-// در دسترس قرار دادن تابع برای استفاده در دکمه‌ها یا منوهای آینده
 window.loadModule = loadModule;
